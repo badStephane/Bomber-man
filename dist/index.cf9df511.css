@@ -1,0 +1,35 @@
+#gamemap {
+  flex-flow: wrap;
+  align-content: center;
+  width: 704px;
+  height: 704px;
+  display: flex;
+}
+
+.wall_block {
+  padding: none;
+  margin: none;
+  background-image: url("tiles.83f3cd84.png");
+  background-position: 0 0;
+  width: 64px;
+  height: 64px;
+}
+
+.floor_block {
+  padding: none;
+  margin: none;
+  background-image: url("tiles.83f3cd84.png");
+  background-position: 64px 0;
+  width: 64px;
+  height: 64px;
+}
+
+.breakable_block {
+  padding: none;
+  margin: none;
+  background-image: url("tiles.83f3cd84.png");
+  background-position: 128px 0;
+  width: 64px;
+  height: 64px;
+}
+/*# sourceMappingURL=index.cf9df511.css.map */

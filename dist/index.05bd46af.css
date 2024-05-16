@@ -1,0 +1,18 @@
+#overlay {
+  z-index: 11;
+  background: #131313a6;
+  width: 100%;
+  height: 100%;
+  display: block;
+  position: fixed;
+  inset: 0;
+}
+
+.overlay-content {
+  font-size: 35px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+/*# sourceMappingURL=index.05bd46af.css.map */

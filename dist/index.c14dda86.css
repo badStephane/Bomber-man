@@ -1,0 +1,266 @@
+#home {
+  display: flex;
+}
+
+.monster {
+  --x-movement: 0;
+  --y-movement: 0;
+  transform: translate(calc(var(--x-movement) * 1px), calc(var(--y-movement) * 1px));
+  z-index: 10;
+  width: 64px;
+  height: 64px;
+  animation-duration: .5s;
+  animation-iteration-count: infinite;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+#monster-1 {
+  background-image: url("monster_1.a7c3524a.png");
+}
+
+#monster-2 {
+  background-image: url("monster_2.738c0484.png");
+}
+
+#monster-3 {
+  background-image: url("monster_3.2ee9e85a.png");
+}
+
+#monster-0 {
+  background-image: url("monster_4.afb455a1.png");
+}
+
+.monster-up, .monster-down, .monster-left, .monster-right {
+  animation-timing-function: steps(6, end);
+}
+
+.monster-up-stop, .monster-down-stop, .monster-left-stop, .monster-right-stop {
+  animation-timing-function: step-end;
+}
+
+.monster-up, .monster-up-stop {
+  animation-name: monster-up;
+}
+
+.monster-down, .monster-down-stop {
+  animation-name: monster-down;
+}
+
+.monster-right, .monster-right-stop {
+  animation-name: monster-right;
+}
+
+.monster-left, .monster-left-stop {
+  animation-name: monster-left;
+}
+
+.invincible {
+  filter: grayscale();
+}
+
+.monster-died {
+  animation-name: monster-die;
+  animation-duration: 3s;
+  animation-iteration-count: 1;
+  animation-fill-mode: forwards;
+  background-image: url("monster-die.15bd05dd.png") !important;
+}
+
+@keyframes monster-die {
+  from {
+    opacity: 1;
+    background-position: 0 0;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes monster-left {
+  from {
+    background-position: 0 0;
+  }
+
+  to {
+    background-position: -384px 0;
+  }
+}
+
+@keyframes monster-up {
+  from {
+    background-position: 0 64px;
+  }
+
+  to {
+    background-position: -384px 64px;
+  }
+}
+
+@keyframes monster-right {
+  from {
+    background-position: 0 128px;
+  }
+
+  to {
+    background-position: -384px 128px;
+  }
+}
+
+@keyframes monster-down {
+  from {
+    background-position: 0 192px;
+  }
+
+  to {
+    background-position: -384px 192px;
+  }
+}
+
+.bomb {
+  --x: 0;
+  --x-pos: 0;
+  --y-pos: 0;
+  background-image: url("bomb.dc066688.png");
+  background-position: calc(var(--x) * -1px) 0px;
+  transform: translate(calc(var(--x-pos) * 1px), calc(var(--y-pos) * 1px));
+  z-index: 11;
+  width: 64px;
+  height: 64px;
+  animation-name: bombAnimation;
+  animation-duration: .5s;
+  animation-timing-function: step-end;
+  animation-iteration-count: infinite;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+@keyframes bombAnimation {
+  0% {
+    background-position: 0 0;
+  }
+
+  33% {
+    background-position: 64px 0;
+  }
+
+  66% {
+    background-position: 128px 0;
+  }
+}
+
+.explosion {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+@keyframes explosion {
+  from {
+    background-position: calc(var(--pos-x) * -1px) calc(var(--pos-y) * -1px);
+  }
+
+  50% {
+    background-position: calc(var(--pos-x-target) * -1px) calc(var(--pos-y) * -1px);
+  }
+
+  90% {
+    background-position: calc(var(--pos-x) * -1px) calc(var(--pos-y) * -1px);
+  }
+
+  to {
+    visibility: hidden;
+  }
+}
+
+.fire-0 {
+  --pos-x: 128;
+  --pos-x-target: 1088;
+  --pos-y: 128;
+  background-position: -128px -128px;
+  animation-name: explosion;
+}
+
+.fire-1 {
+  --pos-x: 128;
+  --pos-x-target: 1088;
+  --pos-y: 64;
+  background-position: -128px -64px;
+  animation-name: explosion;
+}
+
+.fire-2 {
+  --pos-x: 192;
+  --pos-x-target: 1152;
+  --pos-y: 128;
+  background-position: -192px -128px;
+  animation-name: explosion;
+}
+
+.fire-3 {
+  --pos-x: 128;
+  --pos-x-target: 1088;
+  --pos-y: 192;
+  background-position: -128px -192px;
+  animation-name: explosion;
+}
+
+.fire-4 {
+  --pos-x: 64;
+  --pos-x-target: 1024;
+  --pos-y: 128;
+  background-position: -64px -128px;
+  animation-name: explosion;
+}
+
+.fire-5 {
+  --pos-x: 128;
+  --pos-x-target: 1088;
+  --pos-y: 0;
+  background-position: -128px 0;
+  animation-name: explosion;
+}
+
+.fire-6 {
+  --pos-x: 256;
+  --pos-x-target: 1216;
+  --pos-y: 128;
+  background-position: -256px -128px;
+  animation-name: explosion;
+}
+
+.fire-7 {
+  --pos-x: 128;
+  --pos-x-target: 1088;
+  --pos-y: 256;
+  background-position: -128px -256px;
+  animation-name: explosion;
+}
+
+.fire-8 {
+  --pos-x: 0;
+  --pos-x-target: 960;
+  --pos-y: 128;
+  background-position: 0 -128px;
+  animation-name: explosion;
+}
+
+.explosion div {
+  --x: 0;
+  --y: 0;
+  transform: translate(calc(var(--x) * 1px), calc(var(--y) * 1px));
+  background-image: url("fire.1cd7045d.png");
+  width: 64px;
+  height: 64px;
+  animation-duration: .9s;
+  animation-timing-function: steps(3, end);
+  animation-iteration-count: 1;
+  animation-fill-mode: forwards;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+/*# sourceMappingURL=index.c14dda86.css.map */

@@ -1,0 +1,330 @@
+@import "https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap";
+:root {
+  --text-white: white;
+  --blue-border: 4px solid blue;
+  --clr-lg-white: white;
+  --clr-brown: #3a332e;
+  --clr-neon-green: blue;
+}
+
+*, :before, :after {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style-type: none;
+}
+
+body {
+  color: var(--text-white);
+  background-color: #000;
+  font-family: "Press Start 2P", cursive;
+  overflow: hidden;
+}
+
+h1 {
+  color: var(--clr-neon-green);
+  font-size: 32px;
+}
+
+h2 {
+  color: var(--clr-neon-green);
+  margin-bottom: 5px;
+  font-size: 22px;
+}
+
+h3 {
+  font-size: 16px;
+}
+
+h1, h2, h3 {
+  text-align: center;
+  line-height: 1.75;
+}
+
+p {
+  font-size: 12px;
+}
+
+input {
+  color: #000;
+  font-family: "Press Start 2P", cursive;
+  font-size: 10px;
+}
+
+input:focus {
+  outline: 1px solid #fff;
+}
+
+::placeholder {
+  color: #000;
+  opacity: .5;
+  font-size: 10px;
+}
+
+.btn {
+  background-color: var(--clr-lg-brown);
+  border: var(--blue-border);
+  color: inherit;
+  cursor: pointer;
+  padding: 10px;
+  font-family: inherit;
+  font-size: 10px;
+}
+
+.btn:hover {
+  background-color: #00f;
+}
+
+#home-layout {
+  flex-direction: column;
+  align-items: center;
+  gap: 50px;
+  padding: 150px;
+  display: flex;
+}
+
+#username-form {
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  width: 400px;
+  display: flex;
+}
+
+#username-form input {
+  background-color: var(--clr-lg-white);
+  border: #00f;
+  width: 75%;
+  padding: 7.5px;
+}
+
+#chatroom {
+  background-color: var(--clr-lg-white);
+  border: var(--blue-border);
+  color: #000;
+  flex-direction: column;
+  width: 400px;
+  height: 500px;
+  font-size: 12px;
+  display: flex;
+}
+
+#chat {
+  flex-direction: column;
+  flex: 1;
+  gap: 40px;
+  margin: 10px 0;
+  padding: 20px 40px;
+  display: flex;
+  overflow-y: scroll;
+}
+
+#chat > :first-child {
+  margin-top: auto;
+}
+
+#chat-header {
+  text-align: left;
+  color: #00f;
+  padding: 40px 40px 0;
+}
+
+.chat-username {
+  margin-bottom: 5px;
+  font-size: 10px;
+}
+
+#send-message {
+  display: flex;
+  position: relative;
+}
+
+#send-message input {
+  background-color: #fff;
+  border: 2px solid #00f;
+  flex: 1;
+  padding: 15px 20px;
+}
+
+#send-message button {
+  color: var(--text-white);
+  cursor: pointer;
+  background: none;
+  border: none;
+  font-family: inherit;
+  position: absolute;
+  top: 50%;
+  right: 20px;
+  transform: translateY(-50%);
+}
+
+.player-monster {
+  background-position: 0 -64px;
+  width: 64px;
+  height: 64px;
+}
+
+#lobby-players {
+  flex-direction: column;
+  align-items: center;
+  gap: 35px;
+  padding: 40px 30px 30px;
+  display: flex;
+}
+
+#lobby-players_list li {
+  align-items: center;
+  gap: 20px;
+  display: flex;
+}
+
+#lobby-players_list .player-name {
+  font-size: 14px;
+}
+
+#lobby-layout {
+  grid-template: "header header"
+                 "players chat"
+                 / minmax(min-content, 550px) minmax(min-content, 500px);
+  justify-content: center;
+  gap: 75px 50px;
+  margin: 100px 50px 50px;
+  display: grid;
+}
+
+#lobby-players {
+  grid-area: players;
+  justify-self: flex-end;
+}
+
+#lobby-layout > h2 {
+  text-align: center;
+  grid-area: header;
+}
+
+#chatroom {
+  grid-area: chat;
+}
+
+#game-layout {
+  justify-content: center;
+  margin: 50px 0;
+  display: flex;
+}
+
+#game-wrapper {
+  position: relative;
+}
+
+#game-wrapper #chatroom {
+  border: var(--blue-border);
+  width: 400px;
+  height: 704px;
+  position: absolute;
+  top: 0;
+  right: -400px;
+}
+
+.left-sidebar {
+  border: var(--blue-border);
+  flex-direction: column;
+  justify-content: space-between;
+  height: 704px;
+  display: flex;
+  position: absolute;
+  top: 0;
+  left: -161px;
+}
+
+.players {
+  border-bottom: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 30px;
+  padding: 30px 20px;
+  display: flex;
+}
+
+.players > div {
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  display: flex;
+}
+
+.players .player-monster {
+  transform: scale(1.1);
+}
+
+.player-power_ups {
+  gap: 10px;
+  display: flex;
+}
+
+.player-status {
+  gap: 15px;
+  display: flex;
+}
+
+.player-power_ups > div {
+  align-items: center;
+  gap: 5px;
+  display: flex;
+}
+
+.power-up__count {
+  font-size: 10px;
+}
+
+.lives {
+  flex-direction: column;
+  gap: 5px;
+  display: flex;
+}
+
+.lives > img {
+  width: 18px;
+  height: 18px;
+}
+
+#quit {
+  border-width: 3px;
+  width: 100%;
+}
+
+.monster-0__color {
+  color: #00f;
+}
+
+.monster-1__color {
+  color: red;
+}
+
+.monster-2__color {
+  color: #ff0;
+}
+
+.monster-3__color {
+  color: green;
+}
+
+#winner {
+  background-color: var(--clr-brown);
+  border: var(--blue-border);
+  color: var(--clr-neon-green);
+  padding: 20px 70px;
+  font-size: 20px;
+  top: 25%;
+}
+
+#timer {
+  background-color: var(--clr-brown);
+  border: var(--blue-border);
+  color: var(--clr-neon-green);
+  padding: 10px 20px;
+  font-size: 30px;
+}
+/*# sourceMappingURL=index.8d31dda4.css.map */
